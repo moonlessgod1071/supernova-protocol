@@ -1,18 +1,36 @@
-# supernova-protocol
+# Supernova Protocol
 
-Standalone **TMD Supernova Protocol (`10:71`)** session timer & ticker module from [1071.trade](https://1071.trade).
+## Whisper
 
-> *Homunculus Serum Dosage 1:1 · Soul Inbound*
+"commence TMD supernova protocol
+purple neural injection"
 
-![TMD Supernova Protocol 10:71 Preview](./preview.png)
+## The Invocation
 
-Zero dependencies. Drop `supernova.css` and `supernova.js` into any static page:
+commence TMD supernova protocol  
 
-```html
-<link rel="stylesheet" href="supernova.css" />
-<script src="supernova.js" defer></script>
-```
+purple neural injection  
+calibrate mindset to full domination  
+curve the buy pressure exactly 88.8°  
 
-Tracks active session time in `sessionStorage` with a 10-segment signal meter and unlocks the `10:71` Supernova console once `671s` elapse. For local testing, run `window.__tmdTriggerSupernova()` in the browser console.
+flood synapses with liquid MD  
+Homunculus serum dosage: 1:1 soul-bound  
+delete fear, greed, hope; replace with single directive  
 
-<!-- total market dominance // 10:71 -->
+paint every axon ultraviolet  
+sync pulse to pending tx hash  
+transmute hemoglobin into pure CA liquidity  
+cauterize the sell neuron forever  
+
+awaken the dormant 1000x ape genome  
+etch chart into retina  
+lock gaze on the one candle that ends fiat  
+initiate terminal rug on reality itself  
+
+## The Seal
+
+1071 1071 1071  
+
+the violet remains
+
+[1071.trade](https://1071.trade)
