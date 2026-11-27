@@ -1,0 +1,411 @@
+:root {
+  --tmd-bg: #05020a;
+  --tmd-panel: #0a0416;
+  --tmd-violet: #8b2be2;
+  --tmd-violet-hi: #b44cff;
+  --tmd-lilac: #c77dff;
+  --tmd-magenta: #ff2bd6;
+  --tmd-silver: #f0e9fa;
+  --tmd-muted: #9a88b8;
+  --tmd-led: #2ef28b;
+  --tmd-font: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* ── Shared CRT Scanline + Sharp HUD Frame ──────────────────── */
+.tmd-sn-pill,
+.tmd-supernova-bar {
+  font-family: var(--tmd-font);
+  text-transform: uppercase;
+  color: var(--tmd-silver);
+  box-sizing: border-box;
+}
+
+.tmd-sn-pill *,
+.tmd-supernova-bar * {
+  box-sizing: border-box;
+}
+
+/* ── 1. Dormant Signal Box (pre-10:71, SEEN-card style) ─────── */
+.tmd-sn-pill {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px 9px 11px;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(139, 43, 226, 0.08) 0px,
+      rgba(139, 43, 226, 0.08) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, rgba(16, 7, 32, 0.96), rgba(6, 2, 13, 0.98));
+  border: 1px solid rgba(199, 125, 255, 0.36);
+  box-shadow:
+    0 10px 28px rgba(2, 0, 7, 0.85),
+    0 0 18px rgba(139, 43, 226, 0.22),
+    inset 0 0 0 1px rgba(139, 43, 226, 0.16);
+  cursor: pointer;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+/* Sharp glowing HUD corner ticks */
+.tmd-sn-pill::before,
+.tmd-sn-pill::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+}
+
+.tmd-sn-pill::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid var(--tmd-magenta);
+  border-left: 1.5px solid var(--tmd-magenta);
+}
+
+.tmd-sn-pill::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid var(--tmd-lilac);
+  border-right: 1.5px solid var(--tmd-lilac);
+}
+
+.tmd-sn-pill:hover {
+  border-color: rgba(255, 43, 214, 0.65);
+  box-shadow:
+    0 12px 32px rgba(2, 0, 7, 0.9),
+    0 0 22px rgba(255, 43, 214, 0.28);
+}
+
+.tmd-sn-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--tmd-led);
+  box-shadow: 0 0 8px var(--tmd-led), 0 0 14px rgba(46, 242, 139, 0.5);
+  animation: tmd-sn-pulse 2.2s ease-in-out infinite;
+}
+
+.tmd-sn-pill-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: left;
+}
+
+.tmd-sn-pill-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  line-height: 1;
+}
+
+.tmd-sn-pill-label {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--tmd-muted);
+}
+
+.tmd-sn-pill-val {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tmd-sn-pill-sep {
+  color: rgba(199, 125, 255, 0.45);
+  margin: 0 2px;
+}
+
+.tmd-sn-num-10 { color: var(--tmd-silver); }
+.tmd-sn-num-col { color: var(--tmd-magenta); }
+.tmd-sn-num-71 { color: var(--tmd-lilac); }
+
+/* 10-cell segmented bar like SEEN card */
+.tmd-sn-segs {
+  display: grid;
+  grid-template-columns: repeat(10, 10px);
+  gap: 3px;
+}
+
+.tmd-sn-seg {
+  height: 5px;
+  border: 1px solid rgba(199, 125, 255, 0.3);
+  background: rgba(139, 43, 226, 0.08);
+  transition: background 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.tmd-sn-seg.is-on {
+  border-color: rgba(255, 43, 214, 0.85);
+  background: linear-gradient(90deg, var(--tmd-violet-hi), var(--tmd-magenta));
+  box-shadow: 0 0 6px rgba(255, 43, 214, 0.55);
+}
+
+.tmd-sn-socket {
+  width: 9px;
+  height: 15px;
+  flex: none;
+  border: 1px solid rgba(199, 125, 255, 0.55);
+  background: rgba(139, 43, 226, 0.2);
+  box-shadow: 0 0 9px rgba(255, 43, 214, 0.45);
+  position: relative;
+}
+
+.tmd-sn-socket::after {
+  content: "";
+  position: absolute;
+  inset: 3px 2px;
+  background: var(--tmd-magenta);
+  box-shadow: 0 0 6px var(--tmd-magenta);
+}
+
+/* ── 2. Unlocked Supernova Console (10:71 active) ──────────── */
+.tmd-supernova-bar {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 54px;
+  padding: 0 12px;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(139, 43, 226, 0.11) 0px,
+      rgba(139, 43, 226, 0.11) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(45% 180% at 50% 50%, rgba(139, 43, 226, 0.26), transparent 72%),
+    linear-gradient(180deg, rgba(15, 6, 30, 0.96), rgba(5, 2, 11, 0.98));
+  border: 1px solid rgba(199, 125, 255, 0.38);
+  box-shadow:
+    0 16px 40px rgba(2, 0, 7, 0.9),
+    0 0 28px rgba(139, 43, 226, 0.24),
+    inset 0 0 22px rgba(139, 43, 226, 0.14);
+  overflow: hidden;
+  animation: tmd-sn-rise 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Magenta & lilac corner brackets */
+.tmd-supernova-bar::before,
+.tmd-supernova-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tmd-supernova-bar::before {
+  background:
+    linear-gradient(var(--tmd-magenta), var(--tmd-magenta)) top left / 10px 1.5px no-repeat,
+    linear-gradient(var(--tmd-magenta), var(--tmd-magenta)) top left / 1.5px 10px no-repeat,
+    linear-gradient(var(--tmd-lilac), var(--tmd-lilac)) bottom right / 10px 1.5px no-repeat,
+    linear-gradient(var(--tmd-lilac), var(--tmd-lilac)) bottom right / 1.5px 10px no-repeat;
+}
+
+/* Background neural filament SVG layer */
+.tmd-sn-bg-net {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+/* Left Specimen Capsule Node */
+.tmd-sn-left {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px 5px 8px;
+  background: rgba(7, 3, 15, 0.86);
+  border: 1px solid rgba(199, 125, 255, 0.34);
+  box-shadow: 0 0 14px rgba(139, 43, 226, 0.24);
+}
+
+.tmd-sn-vial {
+  width: 24px;
+  height: 30px;
+  flex: none;
+  filter: drop-shadow(0 0 6px rgba(255, 43, 214, 0.45));
+}
+
+.tmd-sn-id-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  line-height: 1;
+}
+
+.tmd-sn-id-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: var(--tmd-muted);
+}
+
+.tmd-sn-id-main {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* Glowing fiber cable bridges */
+.tmd-sn-cable {
+  position: relative;
+  z-index: 1;
+  width: 34px;
+  height: 22px;
+  flex: none;
+  overflow: visible;
+}
+
+/* Center CRT Telemetry Strip */
+.tmd-supernova-track {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  background: rgba(6, 2, 14, 0.78);
+  border: 1px solid rgba(199, 125, 255, 0.24);
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.tmd-supernova-marquee {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  animation: tmd-sn-scroll 28s linear infinite;
+}
+
+.tmd-supernova-marquee:hover {
+  animation-play-state: paused;
+}
+
+.tmd-sn-seq {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding-right: 18px;
+  color: rgba(240, 233, 250, 0.9);
+}
+
+.tmd-sn-gem {
+  color: var(--tmd-magenta);
+  font-size: 9px;
+  text-shadow: 0 0 8px var(--tmd-magenta);
+}
+
+/* Right Action Terminal */
+.tmd-sn-right {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tmd-sn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 11px 0 8px;
+  background: rgba(7, 3, 15, 0.9);
+  border: 1px solid rgba(255, 43, 214, 0.45);
+  box-shadow: 0 0 12px rgba(255, 43, 214, 0.2);
+  color: var(--tmd-silver);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.tmd-sn-link:hover {
+  background: rgba(255, 43, 214, 0.18);
+  border-color: var(--tmd-magenta);
+  box-shadow: 0 0 18px rgba(255, 43, 214, 0.42);
+}
+
+.tmd-sn-link-arrow {
+  color: var(--tmd-magenta);
+  font-size: 10px;
+}
+
+.tmd-supernova-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 30px;
+  background: rgba(7, 3, 15, 0.9);
+  border: 1px solid rgba(199, 125, 255, 0.32);
+  color: var(--tmd-lilac);
+  font: 700 13px/1 var(--tmd-font);
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.tmd-supernova-btn:hover {
+  background: rgba(139, 43, 226, 0.28);
+  border-color: var(--tmd-lilac);
+  color: var(--tmd-silver);
+}
+
+@keyframes tmd-sn-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes tmd-sn-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes tmd-sn-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 680px) {
+  .tmd-supernova-bar { left: 8px; right: 8px; bottom: 8px; height: 48px; padding: 0 8px; }
+  .tmd-sn-cable { display: none; }
+  .tmd-sn-link { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tmd-supernova-marquee,
+  .tmd-sn-led { animation: none; }
+}
